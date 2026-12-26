@@ -18,7 +18,7 @@ import { errorMiddleware } from './middleware/error.middleware.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
-const configuredOrigins = (process.env.FRONTEND_URL || '')
+const configuredOrigins = (process.env.FRONTEND_URL || 'https://velora-beryl-one.vercel.app')
   .split(',')
   .map((origin) => origin.trim())
   .filter(Boolean);
