@@ -26,15 +26,17 @@ function modelKeyForGender(gender) {
   return isFemale ? 'female' : 'male';
 }
 
-function modelUrls() {
+function modelUrls(req) {
   const urls = {};
   const missing = [];
+  const protocol = process.env.NODE_ENV === 'production' ? 'https' : req.protocol;
+  const modelBaseUrl = `${protocol}://${req.get('host')}`;
 
   for (const [key, variants] of Object.entries(MODEL_VARIANTS)) {
     urls[key] = {};
     for (const [quality, file] of Object.entries(variants)) {
       if (!existsSync(path.join(MODELS_DIR, file))) missing.push(file);
-      urls[key][quality] = `/models/${file}`;
+      urls[key][quality] = `${modelBaseUrl}/models/${file}`;
     }
   }
 
@@ -61,7 +63,7 @@ export async function createSession(req, res, next) {
       selectedItems
     });
 
-    const { urls } = modelUrls();
+    const { urls } = modelUrls(req);
 
     res.status(201).json({
       success: true,
@@ -76,7 +78,7 @@ export async function createSession(req, res, next) {
 }
 
 export function getModelUrls(req, res) {
-  const { urls, missing } = modelUrls();
+  const { urls, missing } = modelUrls(req);
 
   // Say so plainly rather than handing back URLs that will 404 in the loader
   // and surface as a blank canvas with no explanation.
