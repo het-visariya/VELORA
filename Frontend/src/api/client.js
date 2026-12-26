@@ -1,6 +1,8 @@
 import { getValidStoredToken } from '../lib/token';
 
-const API_BASE = import.meta.env.VITE_API_URL || '';
+const API_BASE =
+  import.meta.env.VITE_API_URL
+  || (import.meta.env.PROD ? 'https://velora-6wos.onrender.com' : '');
 
 /**
  * Dispatched when the API says this session is finished, so AuthContext can
